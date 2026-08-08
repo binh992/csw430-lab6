@@ -12,6 +12,10 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import axiosClient from '../api/axiosClient';
 
+import TransactionScreen from './TransactionScreen';
+import CustomerScreen from './CustomerScreen';
+import SettingScreen from './SettingScreen';
+
 const Tab = createBottomTabNavigator();
 
 const MainHomeScreen = ({ navigation }) => {
@@ -84,18 +88,12 @@ const MainHomeScreen = ({ navigation }) => {
   );
 };
 
-const DummyScreen = ({ name }) => (
-  <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-    <Text style={{ fontSize: 18 }}>{name}</Text>
-  </View>
-);
-
 const HomeScreen = () => {
   return (
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#f15e75', 
+        tabBarActiveTintColor: '#f15e75',
         tabBarInactiveTintColor: '#8e8e93',
         tabBarStyle: { height: 60, paddingBottom: 8 },
       }}
@@ -110,7 +108,7 @@ const HomeScreen = () => {
       />
       <Tab.Screen
         name="Transaction"
-        children={() => <DummyScreen name="Transaction Screen" />}
+        component={TransactionScreen}
         options={{
           tabBarLabel: 'Transaction',
           tabBarIcon: ({ color }) => <Icon name="attach-money" size={24} color={color} />,
@@ -118,7 +116,7 @@ const HomeScreen = () => {
       />
       <Tab.Screen
         name="Customer"
-        children={() => <DummyScreen name="Customer Screen" />}
+        component={CustomerScreen}
         options={{
           tabBarLabel: 'Customer',
           tabBarIcon: ({ color }) => <Icon name="people" size={24} color={color} />,
@@ -126,7 +124,7 @@ const HomeScreen = () => {
       />
       <Tab.Screen
         name="Setting"
-        children={() => <DummyScreen name="Setting Screen" />}
+        component={SettingScreen}
         options={{
           tabBarLabel: 'Setting',
           tabBarIcon: ({ color }) => <Icon name="settings" size={24} color={color} />,
@@ -149,7 +147,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingVertical: 4,
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justify: 'space-between',
     alignItems: 'center',
   },
   headerTitle: {
